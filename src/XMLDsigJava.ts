@@ -76,8 +76,12 @@ class XMLDsig {
             }
 
             try {
-              fs.unlinkSync(tmpXMLToSign);
-            } catch (err) {}
+              if (fs.existsSync(tmpXMLToSign)) {
+                fs.unlinkSync(tmpXMLToSign);
+              }
+            } catch (err) {
+              console.error(err);
+            }
 
             resolve(`${stdout}`);
           }
@@ -250,8 +254,9 @@ class XMLDsig {
             }
 
             try {
-              fs.unlinkSync(tmpXMLToSign);
-              //file removed
+              if (fs.existsSync(tmpXMLToSign)) {
+                fs.unlinkSync(tmpXMLToSign);
+              }
             } catch (err) {
               console.error(err);
             }
@@ -262,6 +267,8 @@ class XMLDsig {
       });
     });
   }
+
+
 
   /**
    * Firma con Java, retornando el documento firmado en el buffer de salida
